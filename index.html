@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11172b">
+<title>PDFMaster – Online PDF Toolkit by McOwino</title>
+<meta name="description" content="PDFMaster is an online PDF toolkit to merge, split, rotate, compress, watermark and convert PDF documents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236948e8'/%3E%3Cpath d='M28 15h30l16 16v54H28z' fill='white'/%3E%3Cpath d='M58 15v17h16M37 52h28M37 63h28M37 74h18' stroke='%236948e8' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+:root{--bg:#f5f6fb;--surface:#fff;--ink:#172039;--muted:#75809a;--line:#e7eaf2;--navy:#11172b;--purple:#6948e8;--purple2:#8066f1;--green:#159b76;--red:#d84e62;--shadow:0 12px 35px rgba(27,35,67,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-icon{height:42px;width:42px;border-radius:13px;background:linear-gradient(135deg,#795bf0,#5232c9);display:grid;place-items:center;font-size:23px}.brand strong{font-size:19px;letter-spacing:-.5px}.brand small{display:block;color:#aab1c8;font-size:10px;letter-spacing:1.6px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#7f89a6;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b9c0d5;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#282f4b;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border:1px solid #303853;border-radius:13px;padding:14px;color:#c5cbe0;font-size:12px}.side-bottom b{color:#fff}.main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.profile{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:#eee9ff;color:var(--purple);display:grid;place-items:center;font-weight:800}.content{max-width:1220px;margin:auto;padding:32px 34px 60px}.welcome{background:linear-gradient(115deg,#171e39,#28224d 70%,#49318f);border-radius:20px;color:white;padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:25px;overflow:hidden;position:relative}.welcome:after{content:"PDF";position:absolute;right:8%;top:-50px;font-size:190px;font-weight:900;color:#ffffff0b;pointer-events:none}.welcome h1{font-size:27px;line-height:1.2;margin:0 0 10px;letter-spacing:-.8px}.welcome p{color:#c6c9df;margin:0;max-width:560px;font-size:13px}.welcome .cta{z-index:1;background:#fff;color:#5439ce;border:0;border-radius:10px;padding:12px 17px;font-weight:700;white-space:nowrap}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.search{width:230px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}.search:focus,.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6948e817}.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;transition:.18s;min-height:126px}.tool:hover{transform:translateY(-2px);border-color:#c9bdfb;box-shadow:var(--shadow)}.tool .tool-icon{width:39px;height:39px;border-radius:11px;background:#f0edff;color:var(--purple);display:grid;place-items:center;font-size:19px;margin-bottom:12px}.tool b{display:block;font-size:13px}.tool small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.workspace{display:none;margin-top:25px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}.workspace.show{display:block}.work-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.work-head h2{font-size:18px;margin:0}.close{border:0;background:#f2f3f8;border-radius:8px;width:32px;height:32px;font-size:18px;color:#65708a}.drop{border:1.5px dashed #c9c4e7;background:#faf9ff;border-radius:13px;padding:28px;text-align:center;cursor:pointer}.drop.drag{background:#f0edff;border-color:var(--purple)}.drop .cloud{font-size:27px;color:var(--purple)}.drop b{display:block;margin:5px 0}.drop small{color:var(--muted)}.file-input{display:none}.file-list{margin-top:12px;display:grid;gap:8px}.file-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-size:12px}.file-row .pdfico{color:#d84e62;font-size:19px}.file-row .meta{color:var(--muted);margin-left:auto}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}.setting{display:grid;gap:6px}.setting label{font-size:12px;font-weight:700}.field{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;outline:none}.hint{font-size:11px;color:var(--muted)}.actions{display:flex;gap:9px;align-items:center;margin-top:18px;flex-wrap:wrap}.primary{background:var(--purple);color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700;font-size:13px}.primary:hover{background:#5636d4}.secondary{background:#f2f3f8;color:#4d5871;border:0;border-radius:9px;padding:11px 15px;font-size:13px}.status{margin-top:13px;font-size:12px;color:var(--muted);min-height:18px}.status.good{color:var(--green)}.status.bad{color:var(--red)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:20px;margin-top:5px}.footer{text-align:center;color:#929bb0;font-size:11px;padding:25px}.hidden{display:none!important}.notice{background:#fff8e9;border:1px solid #f4dfae;border-radius:10px;padding:12px;font-size:12px;color:#765a20;margin-top:14px}.mobile-menu{display:none;background:none;border:0;font-size:22px}.empty{color:var(--muted);font-size:12px;padding:15px;text-align:center}
+@media(max-width:1000px){.tools{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;left:-270px;top:0;bottom:0;width:255px;transition:.2s}.sidebar.open{left:0}.mobile-menu{display:block}.topbar{padding:0 17px}.content{padding:20px 16px 40px}.welcome{padding:23px;display:block}.welcome h1{font-size:23px}.welcome .cta{margin-top:18px}.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool{padding:13px;min-height:118px}.search{width:145px}.section-head{align-items:center}.settings{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:17px}.profile span{display:none}}@media(max-width:370px){.tools{grid-template-columns:1fr 1fr}.welcome h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-icon">▤</div><div><strong>PDFMaster</strong><small>ONLINE PDF TOOLKIT</small></div></div>
+ <div><div class="nav-label">Workspace</div><nav class="nav">
+  <button class="active" data-nav="home"><span class="ico">⌂</span>Dashboard</button>
+  <button data-nav="merge"><span class="ico">▣</span>Merge PDF</button>
+  <button data-nav="split"><span class="ico">✂</span>Split PDF</button>
+  <button data-nav="compress"><span class="ico">⇣</span>Compress PDF</button>
+  <button data-nav="images"><span class="ico">▧</span>Images to PDF</button>
+  <button data-nav="pdfimages"><span class="ico">▤</span>PDF to Images</button>
+ </nav></div>
+ <div><div class="nav-label">More tools</div><nav class="nav">
+  <button data-nav="rotate"><span class="ico">↻</span>Rotate PDF</button>
+  <button data-nav="watermark"><span class="ico">◈</span>Watermark PDF</button>
+  <button data-nav="pagenumbers"><span class="ico">#</span>Page Numbers</button>
+  <button data-nav="extract"><span class="ico">⇱</span>Extract Pages</button>
+  <button data-nav="delete"><span class="ico">⌫</span>Delete Pages</button>
+ </nav></div>
+ <div class="side-bottom"><b>PDFMaster by McOwino</b><br>Documents stay on your device during supported processing. No account required.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menu">☰</button><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div></div><div class="profile"><div class="avatar">M</div><span>McOwino Edition</span></div></header>
+ <div class="content">
+  <section class="welcome"><div><h1>Your documents. Under your control.</h1><p>Simple, powerful tools to merge, split, compress and manage PDF files. Process supported documents directly in your browser.</p></div><button class="cta" onclick="openTool('merge')">＋ Start with a PDF</button></section>
+  <div class="section-head"><div><h2>Explore PDF tools</h2><p>Choose a tool to get started. No sign-up required.</p></div><input class="search" id="search" placeholder="⌕ Search tools..." aria-label="Search tools"></div>
+  <div class="tools" id="tools">
+   <button class="tool" data-tool="merge"><span class="tool-icon">▣</span><b>Merge PDF</b><small>Combine multiple PDFs into one.</small></button>
+   <button class="tool" data-tool="split"><span class="tool-icon">✂</span><b>Split PDF</b><small>Save selected pages as a new PDF.</small></button>
+   <button class="tool" data-tool="compress"><span class="tool-icon">⇣</span><b>Compress PDF</b><small>Reduce file size by optimizing pages.</small></button>
+   <button class="tool" data-tool="rotate"><span class="tool-icon">↻</span><b>Rotate PDF</b><small>Rotate all pages by 90°, 180° or 270°.</small></button>
+   <button class="tool" data-tool="images"><span class="tool-icon">▧</span><b>Images to PDF</b><small>Convert JPG and PNG images into PDF.</small></button>
+   <button class="tool" data-tool="pdfimages"><span class="tool-icon">▤</span><b>PDF to Images</b><small>Export PDF pages as PNG images.</small></button>
+   <button class="tool" data-tool="watermark"><span class="tool-icon">◈</span><b>Add Watermark</b><small>Stamp text across PDF pages.</small></button>
+   <button class="tool" data-tool="pagenumbers"><span class="tool-icon">#</span><b>Page Numbers</b><small>Add page numbers to your document.</small></button>
+   <button class="tool" data-tool="extract"><span class="tool-icon">⇱</span><b>Extract Pages</b><small>Keep only the pages you need.</small></button>
+   <button class="tool" data-tool="delete"><span class="tool-icon">⌫</span><b>Delete Pages</b><small>Remove unwanted pages from a PDF.</small></button>
+   <button class="tool" data-tool="office"><span class="tool-icon">▤</span><b>Office to PDF</b><small>Word, Excel and PowerPoint conversion.</small></button>
+   <button class="tool" data-tool="protect"><span class="tool-icon">♙</span><b>PDF Protection</b><small>Password and encryption options.</small></button>
+  </div>
+  <section class="workspace" id="workspace">
+   <div class="work-head"><h2 id="workTitle">Merge PDF</h2><button class="close" id="close" aria-label="Close">×</button></div>
+   <div class="drop" id="drop"><div class="cloud">☁</div><b id="dropTitle">Select PDF files</b><small id="dropSub">Drag and drop files here, or click to browse.</small><input class="file-input" id="files" type="file" multiple accept=".pdf,application/pdf"></div>
+   <div class="file-list" id="fileList"></div>
+   <div class="settings" id="settings"></div>
+   <div class="actions"><button class="primary" id="process">Process PDF</button><button class="secondary" id="clear">Clear files</button></div>
+   <div class="status" id="status" role="status" aria-live="polite"></div>
+   <div class="notice" id="notice">For privacy, supported tools process files locally in this browser. Large files may require additional memory.</div>
+  </section>
+  <div class="stats"><div class="stat"><small>Available tools</small><b>12</b></div><div class="stat"><small>Account required</small><b>No</b></div><div class="stat"><small>Local processing</small><b>Yes*</b></div></div>
+ </div>
+ <footer class="footer">© <span id="year"></span> PDFMaster by McOwino. All rights reserved.</footer>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(()=> {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const names={merge:'Merge PDF',split:'Split PDF',compress:'Compress PDF',rotate:'Rotate PDF',images:'Images to PDF',pdfimages:'PDF to Images',watermark:'Add Watermark',pagenumbers:'Add Page Numbers',extract:'Extract PDF Pages',delete:'Delete PDF Pages',office:'Office to PDF',protect:'PDF Protection'};
+let current='merge', selected=[];
+const pdfjs=window.pdfjsLib;
+if(pdfjs) pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+$('#year').textContent=new Date().getFullYear();
+function fmt(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
+function setStatus(msg,type=''){const el=$('#status');el.textContent=msg;el.className='status '+type}
+function setFiles(files){selected=[...files];renderFiles()}
+function renderFiles(){
+ $('#fileList').innerHTML=selected.map((f,i)=>`<div class="file-row"><span class="pdfico">▤</span><span>${escapeHtml(f.name)}</span><span class="meta">${fmt(f.size)}</span><button class="secondary" data-remove="${i}" style="padding:5px 9px">Remove</button></div>`).join('');
+ $$('[data-remove]').forEach(b=>b.onclick=()=>{selected.splice(+b.dataset.remove,1);renderFiles()});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function field(label,id,html){return `<div class="setting"><label for="${id}">${label}</label>${html}</div>`}
+function input(id,value=''){return `<input class="field" id="${id}" value="${escapeHtml(value)}">`}
+function optionsFor(tool){
+ let h='';
+ if(tool==='split'||tool==='extract'||tool==='delete')h+=field('Page numbers / ranges','pages',input('pages','1-3')+'<span class="hint">Example: 1, 3, 5-7. Page numbering starts at 1.</span>');
+ if(tool==='rotate')h+=field('Rotation angle','angle',`<select class="field" id="angle"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select>`);
+ if(tool==='watermark')h+=field('Watermark text','watermark',input('watermark','CONFIDENTIAL'))+field('Opacity (0.05–1)','opacity',`<input class="field" id="opacity" type="number" min=".05" max="1" step=".05" value=".22">`);
+ if(tool==='pagenumbers')h+=field('Position','position',`<select class="field" id="position"><option value="bottom-center">Bottom centre</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-center">Top centre</option></select>`);
+ if(tool==='compress')h+=field('Image quality','quality',`<select class="field" id="quality"><option value=".55">Smallest file (lower quality)</option><option value=".72" selected>Balanced</option><option value=".88">Higher quality</option></select>`)+`<div class="hint" style="grid-column:1/-1">Compression rasterizes pages into images. Text may no longer be selectable and file size can increase for some PDFs.</div>`;
+ if(tool==='images')h+=`<div class="hint" style="grid-column:1/-1">Choose JPG or PNG images above. They will be placed on separate pages while preserving their aspect ratio.</div>`;
+ if(tool==='pdfimages')h+=`<div class="hint" style="grid-column:1/-1">Each page will be rendered as a PNG image and downloaded together in a ZIP file.</div>`;
+ if(tool==='office')h+=`<div class="notice" style="grid-column:1/-1">Office document conversion needs a dedicated conversion provider to preserve Word, Excel and PowerPoint formatting. This starter release does not upload documents to a third party.</div>`;
+ if(tool==='protect')h+=`<div class="notice" style="grid-column:1/-1">Password encryption and unlocking encrypted PDFs are not included in this browser-only build. A compatible server-side PDF engine is required. Do not upload confidential files to untrusted conversion websites.</div>`;
+ return h;
+}
+function openTool(tool){
+ current=tool;$('#crumb').textContent=names[tool]||'Dashboard';$('#workspace').classList.add('show');$('#workTitle').textContent=names[tool]||tool;
+ $('#dropTitle').textContent=tool==='images'?'Select JPG or PNG images':'Select PDF file'+(tool==='merge'?'s':'');
+ $('#dropSub').textContent=tool==='merge'?'Choose two or more PDF files in the order you want them merged.':'Drag and drop files here, or click to browse.';
+ $('#files').accept=tool==='images'?'.jpg,.jpeg,.png,image/jpeg,image/png':'.pdf,application/pdf';
+ $('#files').multiple=tool==='merge'||tool==='images';
+ $('#settings').innerHTML=optionsFor(tool);
+ $('#process').classList.toggle('hidden',tool==='office'||tool==='protect');
+ $('#notice').textContent=tool==='compress'?'Compression converts pages to images. Review the output before using it as an archival or accessible document.':'Supported processing runs locally in your browser. Your files are not sent to PDFMaster servers.';
+ setFiles([]);setStatus('');$('#workspace').scrollIntoView({behavior:'smooth',block:'start'});
+ $('#sidebar').classList.remove('open');
+}
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.tool)));
+$$('[data-nav]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='home'){$('#workspace').classList.remove('show');$('#crumb').textContent='Dashboard'}else openTool(b.dataset.nav);$$('[data-nav]').forEach(x=>x.classList.toggle('active',x===b))}));
+$('#close').onclick=()=>$('#workspace').classList.remove('show');
+$('#clear').onclick=()=>{setFiles([]);setStatus('Files cleared.')};
+$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#drop').onclick=e=>{if(e.target.id!=='files')$('#files').click()};
+$('#files').onchange=e=>{setFiles([...selected,...e.target.files]);e.target.value='';setStatus(selected.length+' file(s) selected.')};
+['dragenter','dragover'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('drag')}));
+$('#drop').addEventListener('drop',e=>{const f=[...e.dataTransfer.files];setFiles([...selected,...f]);setStatus(selected.length+' file(s) selected.')});
+$('#search').oninput=e=>{let q=e.target.value.toLowerCase();$$('[data-tool]').forEach(b=>b.classList.toggle('hidden',!b.innerText.toLowerCase().includes(q)))};
+
+function parsePages(str,total){
+ const out=new Set();
+ for(const part of str.split(',').map(x=>x.trim()).filter(Boolean)){
+  const m=part.match(/^(\d+)\s*-\s*(\d+)$/);
+  if(m){let a=+m[1],b=+m[2];if(a<1||b<a||b>total)throw Error('Invalid page range: '+part);for(let n=a;n<=b;n++)out.add(n-1)}
+  else if(/^\d+$/.test(part)){let n=+part;if(n<1||n>total)throw Error('Page '+n+' is outside this document.');out.add(n-1)}
+  else throw Error('Invalid page selection. Use values such as 1, 3, 5-7.');
+ }
+ return [...out].sort((a,b)=>a-b);
+}
+function download(bytes,name,type='application/pdf'){
+ const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function baseName(file){return file.name.replace(/\.[^.]+$/,'')}
+async function loadPdf(file){return PDFLib.PDFDocument.load(await file.arrayBuffer())}
+async function processPdf(){
+ if(!selected.length){setStatus('Please select at least one file first.','bad');return}
+ const btn=$('#process');btn.disabled=true;btn.textContent='Processing…';setStatus('Preparing your document…');
+ try{
+  if(current==='images'){
+   const doc=await PDFLib.PDFDocument.create();
+   for(const f of selected){if(!/^image\/(jpeg|png)$/.test(f.type))throw Error('Only JPG and PNG images are supported.');const bytes=await f.arrayBuffer();const img=f.type==='image/png'?await doc.embedPng(bytes):await doc.embedJpg(bytes);const page=doc.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}
+   download(await doc.save(), 'images-to-pdf.pdf');setStatus('Your PDF is ready.','good');return;
+  }
+  if(current==='merge'){
+   if(selected.length<2)throw Error('Select at least two PDF files to merge.');
+   const out=await PDFLib.PDFDocument.create();
+   for(const f of selected){const src=await loadPdf(f);const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}
+   download(await out.save(),'merged-document.pdf');setStatus('Merged '+selected.length+' files successfully.','good');return;
+  }
+  const f=selected[0];if(!f.name.toLowerCase().endsWith('.pdf')&&f.type!=='application/pdf')throw Error('Please select a PDF file.');
+  if(current==='pdfimages'){await exportImages(f);return}
+  if(current==='compress'){await compressPdf(f);return}
+  const doc=await loadPdf(f),total=doc.getPageCount();
+  if(current==='split'||current==='extract'||current==='delete'){
+   const pages=parsePages($('#pages').value,total);
+   if(!pages.length)throw Error('Enter at least one page number.');
+   let keep=current==='delete'?doc.getPageIndices().filter(i=>!pages.includes(i)):pages;
+   if(!keep.length)throw Error('You cannot delete every page.');
+   const out=await PDFLib.PDFDocument.create(),copied=await out.copyPages(doc,keep);copied.forEach(p=>out.addPage(p));
+   download(await out.save(),baseName(f)+'-'+(current==='delete'?'edited':'pages')+'.pdf');setStatus('Created a PDF with '+keep.length+' page(s).','good');return;
+  }
+  if(current==='rotate'){
+   const angle=+$('#angle').value;doc.getPages().forEach(p=>p.setRotation(PDFLib.degrees((p.getRotation().angle+angle)%360)));
+  }else if(current==='watermark'){
+   const text=$('#watermark').value.trim();if(!text)throw Error('Enter watermark text.');
+   const opacity=Math.max(.05,Math.min(1,+$('#opacity').value||.22)),font=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+   doc.getPages().forEach(p=>{const {width,height}=p.getSize();p.drawText(text,{x:width*.12,y:height*.48,size:Math.min(width,height)*.07,font,color:PDFLib.rgb(.55,.55,.62),opacity,rotate:PDFLib.degrees(-35)})});
+  }else if(current==='pagenumbers'){
+   const font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),pos=$('#position').value;
+   doc.getPages().forEach((p,i)=>{const {width,height}=p.getSize(),s=String(i+1),size=10,tw=font.widthOfTextAtSize(s,size);let x=(width-tw)/2,y=22;if(pos==='bottom-left')x=25;if(pos==='bottom-right')x=width-tw-25;if(pos==='top-center')y=height-25;p.drawText(s,{x,y,size,font,color:PDFLib.rgb(.25,.28,.35)})});
+  }else throw Error('This tool is not available in this release.');
+  download(await doc.save(),baseName(f)+'-processed.pdf');setStatus('Your processed PDF is ready to download.','good');
+ }catch(err){console.error(err);setStatus(err.message||'Processing failed. The PDF may be damaged or encrypted.','bad')}
+ finally{btn.disabled=false;btn.textContent='Process PDF'}
+}
+async function exportImages(file){
+ if(!pdfjs)throw Error('PDF rendering library did not load. Check your internet connection.');
+ const pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+ if(pdf.numPages>80)throw Error('For performance, export is limited to 80 pages per run.');
+ if(typeof JSZip==='undefined')throw Error('ZIP library is not available.');
+ const zip=new JSZip();
+ for(let n=1;n<=pdf.numPages;n++){setStatus('Rendering page '+n+' of '+pdf.numPages+'…');const page=await pdf.getPage(n),vp=page.getViewport({scale:1.5}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:ctx,viewport:vp}).promise;const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));zip.file('page-'+String(n).padStart(3,'0')+'.png',blob);canvas.width=canvas.height=0}
+ const bytes=await zip.generateAsync({type:'uint8array'});download(bytes,baseName(file)+'-images.zip','application/zip');setStatus('Exported '+pdf.numPages+' page images.','good');
+}
+async function compressPdf(file){
+ if(!pdfjs)throw Error('PDF rendering library did not load.');
+ const quality=+$('#quality').value,pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise,out=await PDFLib.PDFDocument.create();
+ if(pdf.numPages>50)throw Error('For performance, compression is limited to 50 pages per run.');
+ for(let n=1;n<=pdf.numPages;n++){setStatus('Optimizing page '+n+' of '+pdf.numPages+'…');const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1.35}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=vp.width;canvas.height=vp.height;await pg.render({canvasContext:ctx,viewport:vp}).promise;const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',quality)),bytes=await blob.arrayBuffer(),img=await out.embedJpg(bytes),page=out.addPage([img.width/1.35,img.height/1.35]);page.drawImage(img,{x:0,y:0,width:img.width/1.35,height:img.height/1.35});canvas.width=canvas.height=0}
+ const result=await out.save();download(result,baseName(file)+'-compressed.pdf');setStatus('Compression complete. Original: '+fmt(file.size)+'; output: '+fmt(result.length)+'.','good');
+}
+$('#process').onclick=processPdf;
+$('#search').addEventListener('keydown',e=>{if(e.key==='Escape')e.target.value=''});
+// Load ZIP helper only when the PDF-to-images feature is used.
+const zipScript=document.createElement('script');zipScript.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';document.head.appendChild(zipScript);
+})();
+</script>
+</body>
+</html>
